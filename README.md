@@ -8,3 +8,4 @@ Deze repo bevat nog geen app. Het project volgt een vaste volgorde: eerst de eis
 - Technische keuzes: [`docs/adr/`](docs/adr/)
 - Design system en prototypes: zie de links in [`CLAUDE.md`](CLAUDE.md)
 - Werkwijze met Claude: [`CLAUDE.md`](CLAUDE.md) en de skills in [`.claude/skills/`](.claude/skills/)
+- Verslag van het experiment met deze werkwijze: [`docs/experiment/briefing-werkwijze.md`](docs/experiment/briefing-werkwijze.md)
