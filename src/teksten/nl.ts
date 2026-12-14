@@ -32,6 +32,9 @@ export const nl = {
       donateur: { naam: 'Donateur', uitleg: 'Tegoed voor eten geven' },
       gemeente: { naam: 'Gemeente', uitleg: 'Cijfers bekijken (beste op een laptop)' }
     },
+    installeerTitel: 'Zet Charitas op je telefoon',
+    installeerUitleg: 'Dan open je de demo als app, ook zonder internet.',
+    installeer: 'Installeer als app',
     wieBenJe: 'Wie ben je?',
     gegevensKop: 'Gegevens',
     gegevensUitleg: (gemeente: string) => `Nu geladen: gemeente ${gemeente}.`,

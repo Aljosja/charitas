@@ -1,9 +1,10 @@
-// Startscherm: rol kiezen (FR-001), wie je bent, partners (FR-027) en de gegevens (FR-003, FR-006).
+// Startscherm: rol kiezen (FR-001), wie je bent, installeren, partners (FR-027) en de gegevens (FR-003, FR-006).
 import { useRef, useState } from 'react';
 import type { Keuze, Rol } from '../App';
 import { useGegevens } from '../data/gegevens';
 import { naamVan } from '../data/afleiden';
 import { CategorieTegel, Icoon, Knop, Logo, Melding, type IcoonNaam } from '../ds/componenten';
+import { useInstalleren } from '../pwa/installeren';
 import { t } from '../teksten';
 
 const ROLLEN: { id: Rol; icoon: IcoonNaam }[] = [
@@ -18,6 +19,7 @@ export function Startscherm({ keuze, zet }: { keuze: Keuze; zet: (k: Partial<Keu
   const [vraag, setVraag] = useState(false);
   const [bericht, setBericht] = useState<null | 'terug' | 'ingelezen' | 'mislukt'>(null);
   const bestand = useRef<HTMLInputElement>(null);
+  const installeren = useInstalleren();
 
   const personen: { rol: 'ontvanger' | 'ondernemer' | 'donateur'; ids: string[] }[] = [
     { rol: 'ontvanger', ids: data.personen.ontvangers },
@@ -37,6 +39,20 @@ export function Startscherm({ keuze, zet }: { keuze: Keuze; zet: (k: Partial<Keu
           <h1 className="ch-titel">{t.start.titel}</h1>
           <p className="ch-klein">{t.start.uitleg}</p>
         </div>
+
+        {installeren.kan ? (
+          <Melding
+            toon="info"
+            titel={t.start.installeerTitel}
+            actie={
+              <Knop variant="hoofd" icoon="telefoon" onClick={installeren.installeer}>
+                {t.start.installeer}
+              </Knop>
+            }
+          >
+            {t.start.installeerUitleg}
+          </Melding>
+        ) : null}
 
         <div className="ch-kaart">
           {ROLLEN.map((r) => (

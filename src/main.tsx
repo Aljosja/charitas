@@ -6,6 +6,9 @@ import './ds/basis.css';
 import './ds/componenten.css';
 import { App } from './App';
 import { GegevensBron } from './data/gegevens';
+import { volgInstallatie } from './pwa/installeren';
+
+volgInstallatie();
 
 createRoot(document.getElementById('app')!).render(
   <StrictMode>

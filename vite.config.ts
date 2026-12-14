@@ -15,6 +15,8 @@ export default defineConfig({
         short_name: 'Charitas',
         description: 'Overgebleven eten van winkels, betaald met tegoed dat alleen aan eten besteed kan worden.',
         lang: 'nl',
+        // Vaste identiteit voor de geïnstalleerde app, los van de andere web-apps op hetzelfde adres.
+        id: './',
         start_url: './',
         scope: './',
         display: 'standalone',
