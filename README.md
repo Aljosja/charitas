@@ -18,7 +18,7 @@ npm run demodata   # demo-data/dataset.json opnieuw maken
 
 Elke push naar `main` bouwt de app en zet hem op GitHub Pages (`.github/workflows/pages.yml`). Zet daarvoor bij Settings > Pages de bron op "GitHub Actions".
 
-Alle gegevens staan in de browser. Een eigen dataset lees je in via "Gegevens inlezen" op het startscherm; die blijft op dat apparaat. Echte gegevens horen niet in de repo maar in `data-lokaal/` (B-055).
+Alle gegevens staan in de browser. Een eigen dataset lees je in via "Gegevens inlezen" op het startscherm; die blijft op dat apparaat. Echte gegevens horen niet in de repo maar in `data-lokaal/` (B-055). Een dataset met echte winkels en verzonnen aanbod en personen maak je met `node scripts/maak-testdata.ts data-lokaal/winkels.json data-lokaal/dataset.json`; het formaat van de invoer staat bovenaan het script.
 
 | Map | Wat |
 |---|---|
