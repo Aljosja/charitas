@@ -1,6 +1,6 @@
 # ADR-0003: Hosting en opslag van R0
 
-- **Status:** Voorgesteld
+- **Status:** Aanvaard
 - **Datum:** 14-12-2026
 - **Bronnen:** B-053, B-055, B-056, FR-002, FR-003, FR-006 (SRS)
 
@@ -29,7 +29,7 @@ Publiceren:
 
 ## Besluit
 
-Voorstel:
+Wat we kiezen:
 
 - **Hosting:** GitHub Pages, gebouwd en gepubliceerd met GitHub Actions bij elke push naar `main`.
 - **Opslag:** localStorage, achter één opslaglaag in de code. De schermen praten alleen met die laag; later vervangt een back-end hem zonder dat de schermen veranderen.

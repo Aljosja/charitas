@@ -1,6 +1,6 @@
 # ADR-0002: Stack van de PWA
 
-- **Status:** Voorgesteld
+- **Status:** Aanvaard
 - **Datum:** 14-12-2026
 - **Bronnen:** B-053, B-054, B-047, FR-001, FR-002, FR-004 (SRS)
 
@@ -25,7 +25,7 @@ Wat de stack moet kunnen:
 
 ## Besluit
 
-Voorstel: Vite + React + TypeScript (optie 1), met de PWA-plugin van Vite. De componenten van het design system gaan als React-componenten mee in de repo.
+Vite + React + TypeScript (optie 1), met de PWA-plugin van Vite. De componenten van het design system gaan als React-componenten mee in de repo.
 
 ## Gevolgen
 

@@ -19,13 +19,13 @@ De SRS is de enige bron voor wat de app moet doen en waarom. Kopieer de inhoud n
 ## Fases
 
 1. SRS (klaar, wordt bijgewerkt bij elk besluit)
-2. ADR's: technische keuzes; ADR-0002 (stack) en ADR-0003 (hosting en opslag van R0) liggen voor
+2. ADR's: technische keuzes; voor R0 aanvaard: ADR-0002 (stack) en ADR-0003 (hosting en opslag)
 3. Design system in Claude Design (klaar)
 4. Klikbare prototypes in Claude Design (alle rollen staan; rondes met opmerkingen lopen)
-5. Bouwen van R0: een PWA zonder back-end op GitHub Pages, de basis voor de echte app (B-053). Begint zodra ADR-0002 en ADR-0003 aanvaard zijn
+5. Bouwen van R0: een PWA zonder back-end op GitHub Pages, de basis voor de echte app (B-053). Mag beginnen: de ADR's zijn aanvaard
 6. Back-end, echte betalingen en registratie (R1): later
 
-Schrijf geen app-code zolang ADR-0002 en ADR-0003 niet aanvaard zijn.
+App-code voor R0 volgt ADR-0002 en ADR-0003. Een back-end bouw je pas na een nieuwe ADR.
 
 ## Werkregels
 
