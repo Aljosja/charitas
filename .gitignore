@@ -3,3 +3,7 @@
 
 # Echte gegevens blijven lokaal (B-055)
 data-lokaal/
+
+# Gebouwde app en pakketten
+node_modules/
+dist/

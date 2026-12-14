@@ -1,0 +1,96 @@
+/* Tokens en tekststijlen van het design system Charitas (licht thema, DC-006). */
+:root {
+  --surface: #fcf7f6; --surface-raised: #fff; --brand-soft: #f7d8e2;
+  --action: #a8345f; --action-hover: #8c2a4f; --on-action: #fff;
+  --accent: #7d2547; --accent-soft: #fbeaf0; --highlight: #24589a; --on-highlight: #fff;
+  --ink: #2b2228; --ink-muted: #675b62; --line: #ebe2e5; --line-strong: #8f8189; --focus: #a8345f;
+  --success: #1d6b4f; --success-soft: #e3f1ea; --warning: #8a5300; --warning-soft: #fbf0dc; --danger: #b42318; --danger-soft: #fbe5e2;
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-tekst: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px;
+  --radius-sm: 10px; --radius-md: 16px; --radius-lg: 24px; --radius-pill: 999px;
+  --shadow-raised: 0 1px 2px rgba(43, 34, 40, .06), 0 6px 16px rgba(43, 34, 40, .06);
+  --tap-min: 48px;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--surface); color: var(--ink); font-family: var(--font-tekst); -webkit-text-size-adjust: 100%; }
+button, input, select { font: inherit; }
+
+.ch-titel { margin: 0; font: 600 26px/32px var(--font-display); font-variation-settings: "SOFT" 100; color: var(--ink); }
+.ch-kop { margin: 0; font: 600 20px/26px var(--font-display); font-variation-settings: "SOFT" 100; color: var(--ink); }
+.ch-tekst { margin: 0; font: 400 17px/26px var(--font-tekst); color: var(--ink); }
+.ch-klein { margin: 0; font: 400 15px/22px var(--font-tekst); color: var(--ink-muted); }
+.ch-groot { margin: 0; font: 600 48px/52px var(--font-display); font-variation-settings: "SOFT" 100; }
+.ch-vet { font-weight: 700; }
+.ch-nowrap { white-space: nowrap; }
+.ch-veldlabel { font: 700 15px/22px var(--font-tekst); color: var(--ink); }
+.ch-veld { width: 100%; min-height: 48px; padding: 10px 12px; border: 2px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface-raised); font: 400 17px/24px var(--font-tekst); color: var(--ink); }
+.ch-veld:focus { outline: 2px solid transparent; border-color: var(--focus); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--focus); }
+
+.ch-cattegel { flex: none; width: 40px; height: 40px; border-radius: var(--radius-sm); background: var(--brand-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; }
+
+/* Lijsten en tegels die in alle rollen terugkomen */
+.ch-kaart { display: flex; flex-direction: column; background: var(--surface-raised); border-radius: var(--radius-md); box-shadow: var(--shadow-raised); overflow: hidden; }
+.ch-regel { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.ch-regel:last-child { border-bottom: 0; }
+.ch-regel__tekst { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.ch-rij { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 12px 16px; text-align: left; color: var(--ink); background: var(--surface-raised); border: 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+.ch-rij:last-child { border-bottom: 0; }
+.ch-rij:focus-visible, .ch-keuze:focus-visible, .ch-product:focus-visible { outline: 2px solid transparent; box-shadow: inset 0 0 0 2px var(--focus); }
+.ch-keuze { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 72px; padding: 8px 4px; border-radius: var(--radius-sm); font: 700 13px/18px var(--font-tekst); cursor: pointer; background: var(--surface-raised); color: var(--ink); border: 2px solid var(--line-strong); }
+.ch-keuze[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); border-color: var(--action); }
+.ch-tegels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.ch-tegel { padding: 12px 16px; border-radius: var(--radius-md); background: var(--brand-soft); }
+.ch-tegel--wit { background: var(--surface-raised); box-shadow: var(--shadow-raised); }
+.ch-tegel__getal { margin: 0; font: 600 32px/40px var(--font-display); font-variation-settings: "SOFT" 100; }
+.ch-tegel__getal--klein { font-size: 28px; line-height: 36px; }
+
+/* Product kiezen bij de ontvanger */
+.ch-product { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 12px; text-align: left; color: var(--ink); background: var(--surface-raised); border: 2px solid var(--line); border-radius: var(--radius-md); cursor: pointer; }
+.ch-product[aria-pressed="true"] { border-color: var(--action); }
+.ch-product:disabled { background: var(--surface); cursor: not-allowed; }
+.ch-vak { flex: none; width: 28px; height: 28px; border-radius: 8px; border: 2px solid var(--line-strong); color: #fff; display: flex; align-items: center; justify-content: center; }
+.ch-product[aria-pressed="true"] .ch-vak { border-color: var(--action); background: var(--action); }
+.ch-product:disabled .ch-vak { border-color: var(--line); }
+
+/* QR-code en camera */
+.ch-qr { align-self: center; width: 242px; height: 242px; padding: 16px; background: #fff; border-radius: var(--radius-md); box-shadow: var(--shadow-raised); }
+.ch-qr img { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.ch-camera { position: relative; height: 300px; display: flex; align-items: center; justify-content: center; background: var(--ink); border-radius: var(--radius-lg); overflow: hidden; }
+.ch-camera video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ch-camera__kader { position: relative; width: 190px; height: 190px; border: 3px solid var(--on-action); border-radius: var(--radius-md); box-shadow: 0 0 0 999px rgba(43, 34, 40, .35); }
+.ch-camera__tekst { position: relative; max-width: 260px; padding: 0 16px; text-align: center; color: var(--on-action); }
+.ch-camera__tekst.ch-tekst, .ch-camera__tekst .ch-tekst { color: var(--on-action); }
+
+/* Indeling van de mobiele rollen */
+.app-mobiel { min-height: 100dvh; display: flex; flex-direction: column; max-width: 480px; margin: 0 auto; background: var(--surface); }
+.app-mobiel__inhoud { flex: 1 1 auto; padding: 16px 16px 24px; display: flex; flex-direction: column; gap: 16px; }
+.app-mobiel__tabbalk { position: sticky; bottom: 0; padding: 8px 12px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--surface) 70%, transparent); }
+.app-kop { display: flex; align-items: center; gap: 8px; padding-top: 8px; }
+.app-kop__naam { flex: 1 1 auto; }
+.ch-stapel { display: flex; flex-direction: column; gap: 16px; }
+.ch-stapel--12 { gap: 12px; }
+.ch-stapel--4 { gap: 4px; }
+.ch-rijtje { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ch-links { align-self: flex-start; }
+
+/* Kleine onderdelen van de schermen */
+.app-kop__naam { display: flex; flex-direction: column; }
+.app-kop__onder { font-family: var(--font-tekst); }
+.ch-regel--samen { background: var(--surface); }
+.ch-gebruikersnaam, .ch-inkt { color: var(--ink); }
+.ch-foto { height: 160px; border-radius: var(--radius-lg); background: var(--brand-soft); color: var(--accent); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+.ch-info { display: flex; align-items: flex-start; gap: 12px; }
+.ch-info > .ch-icoon { flex: none; margin-top: 1px; color: var(--accent); }
+.ch-veldgroep { margin: 0; padding: 0; border: 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.ch-veldgroep > legend { padding: 0; margin-bottom: 8px; }
+.ch-keuzes { display: grid; gap: 8px; }
+.ch-keuzes--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ch-keuzes--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ch-keuze__uitleg { font-weight: 400; font-size: 13px; line-height: 18px; text-align: center; }
+.ch-keuze--bedrag { min-height: 56px; font-size: 17px; line-height: 24px; }
+.ch-teller { display: flex; align-items: center; gap: 16px; }
+.ch-teller .ch-knop { min-width: 56px; font-size: 22px; }
+.ch-teller .ch-tekst { min-width: 32px; text-align: center; font-size: 22px; }

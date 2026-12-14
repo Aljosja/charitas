@@ -1,0 +1,104 @@
+/* Charitas — componentstijlen. Alle waarden komen uit tokens.json. */
+
+.ch-icoon { flex: none; display: block; }
+
+/* Knop */
+.ch-knop {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: var(--tap-min); min-width: var(--tap-min); padding: 0 var(--space-6);
+  border: 0; border-radius: var(--radius-pill);
+  font: 700 17px/20px var(--font-tekst); cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ch-knop--breed { display: flex; width: 100%; }
+.ch-knop--hoofd { background: var(--action); color: var(--on-action); }
+.ch-knop--hoofd:hover { background: var(--action-hover); }
+.ch-knop--tweede { background: var(--surface-raised); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+.ch-knop--tweede:hover { background: var(--surface); }
+.ch-knop--stil { background: transparent; color: var(--action); padding: 0 var(--space-4); }
+.ch-knop--stil:hover { background: var(--accent-soft); }
+.ch-knop:disabled { background: var(--line); color: var(--ink-muted); box-shadow: none; cursor: not-allowed; }
+.ch-knop:focus-visible, .ch-tab:focus-visible, .ch-aanbod--klikbaar:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--focus);
+}
+
+/* Label */
+.ch-label {
+  display: inline-flex; align-items: center; gap: var(--space-1);
+  padding: 2px var(--space-2); border-radius: var(--radius-sm);
+  font: 700 15px/22px var(--font-tekst); white-space: nowrap;
+}
+.ch-label--accent { background: var(--accent-soft); color: var(--accent); }
+.ch-label--neutraal { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.ch-label--succes { background: var(--success-soft); color: var(--success); }
+.ch-label--letop { background: var(--warning-soft); color: var(--warning); }
+.ch-label--fout { background: var(--danger-soft); color: var(--danger); }
+.ch-label--nieuw { background: var(--highlight); color: var(--on-highlight); }
+
+/* Tegoedkaart */
+.ch-tegoed {
+  background: var(--brand-soft); color: var(--ink);
+  border-radius: var(--radius-lg); padding: var(--space-6);
+}
+.ch-tegoed__label { margin: 0; font: 400 15px/22px var(--font-tekst); color: var(--ink-muted); }
+.ch-tegoed__bedrag {
+  margin: 0; font-family: var(--font-display); font-variation-settings: "SOFT" 100;
+  font-size: 48px; line-height: 52px; font-weight: 600; color: var(--ink);
+}
+.ch-tegoed__toelichting { margin: var(--space-1) 0 0; font: 400 15px/22px var(--font-tekst); color: var(--ink-muted); }
+.ch-tegoed__acties { display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-4); }
+
+/* Aanbod */
+.ch-aanbod {
+  position: relative; display: flex; flex-direction: column; gap: 2px; width: 100%;
+  box-sizing: border-box; margin: 0; text-align: left;
+  background: var(--surface-raised); color: var(--ink);
+  border: 0; border-radius: var(--radius-md); box-shadow: var(--shadow-raised);
+  padding: var(--space-3) var(--space-4); font-family: var(--font-tekst);
+}
+.ch-aanbod--klikbaar { cursor: pointer; padding-right: calc(var(--space-4) + 28px); min-height: var(--tap-min); }
+.ch-aanbod--klikbaar:hover { box-shadow: var(--shadow-raised), inset 0 0 0 1.5px var(--line); }
+.ch-aanbod__kop {
+  font-family: var(--font-display); font-variation-settings: "SOFT" 100;
+  font-size: 20px; line-height: 26px; font-weight: 600;
+}
+.ch-aanbod__regel { font-size: 15px; line-height: 22px; color: var(--ink-muted); }
+.ch-aanbod__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-2); }
+.ch-aanbod__tijd { display: inline-flex; align-items: center; gap: var(--space-1); font-size: 15px; line-height: 22px; color: var(--ink-muted); }
+.ch-aanbod__pijl { position: absolute; right: var(--space-4); top: 50%; margin-top: -10px; color: var(--ink-muted); }
+
+/* Melding */
+.ch-melding {
+  display: flex; gap: var(--space-3); align-items: flex-start;
+  border-radius: var(--radius-md); padding: var(--space-3) var(--space-4);
+  font-family: var(--font-tekst); color: var(--ink);
+}
+.ch-melding__icoon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--radius-pill); flex: none; background: var(--surface-raised); }
+.ch-melding__tekst { display: flex; flex-direction: column; gap: 2px; padding-top: 4px; }
+.ch-melding__titel { margin: 0; font-size: 17px; line-height: 24px; font-weight: 700; }
+.ch-melding__uitleg { margin: 0; font-size: 15px; line-height: 22px; }
+.ch-melding__actie { margin-top: var(--space-2); }
+.ch-melding--succes { background: var(--success-soft); }
+.ch-melding--succes .ch-melding__icoon, .ch-melding--succes .ch-melding__titel { color: var(--success); }
+.ch-melding--letop { background: var(--warning-soft); }
+.ch-melding--letop .ch-melding__icoon, .ch-melding--letop .ch-melding__titel { color: var(--warning); }
+.ch-melding--fout { background: var(--danger-soft); }
+.ch-melding--fout .ch-melding__icoon, .ch-melding--fout .ch-melding__titel { color: var(--danger); }
+.ch-melding--info { background: var(--accent-soft); }
+.ch-melding--info .ch-melding__icoon, .ch-melding--info .ch-melding__titel { color: var(--accent); }
+
+/* Tabbalk */
+.ch-tabbalk {
+  display: flex; justify-content: space-around; gap: var(--space-1);
+  background: var(--surface-raised); border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-raised); padding: var(--space-1);
+}
+.ch-tab {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: 56px; padding: var(--space-1) var(--space-2);
+  border: 0; border-radius: var(--radius-pill); background: transparent; cursor: pointer;
+  font: 400 13px/16px var(--font-tekst); color: var(--ink-muted);
+}
+.ch-tab:hover { color: var(--ink); }
+.ch-tab--aan { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
