@@ -46,7 +46,7 @@ export function MobielKader<T extends string>(props: {
 export function Terug({ onClick, children }: { onClick: () => void; children?: ReactNode }) {
   return (
     <div className="ch-links">
-      <Knop variant="stil" onClick={onClick}>
+      <Knop variant="stil" icoon="terug" onClick={onClick}>
         {children ?? t.app.terug}
       </Knop>
     </div>

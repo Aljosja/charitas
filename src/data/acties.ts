@@ -114,7 +114,7 @@ export function ontvangDemogift(d: Dataset, ontvangerId: string, bedrag: number)
   return metTransactie(d, { soort: 'donatie', bedrag, van: gever.id, naar: ontvangerId });
 }
 
-/** Demo: geld toevoegen aan het geefsaldo, zonder echte betaling (FR-005). */
+/** Demo: geld toevoegen aan het saldo, zonder echte betaling (FR-005). */
 export function vulAan(d: Dataset, donateurId: string, bedrag: number): Dataset {
   return metTransactie(d, { soort: 'opwaardering', bedrag, van: null, naar: donateurId });
 }

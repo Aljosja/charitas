@@ -73,7 +73,7 @@ describe('betalen met een QR-code tussen twee apparaten', () => {
 });
 
 describe('geven', () => {
-  it('geeft het bedrag aan de ontvanger en haalt het van het geefsaldo', () => {
+  it('geeft het bedrag aan de ontvanger en haalt het van het saldo', () => {
     const d = d0();
     const u = geef(d, 'd-linde31', { id: 'o-zon27', naam: 'Zon-27' }, 5);
     expect(u.ok).toBe(true);
@@ -82,7 +82,7 @@ describe('geven', () => {
     expect(tegoedVan(u.data, 'o-zon27')).toBe(11.5);
   });
 
-  it('weigert te weinig geefsaldo', () => {
+  it('weigert te weinig saldo', () => {
     expect(geef(d0(), 'd-vos19', { id: 'o-zon27', naam: 'Zon-27' }, 100)).toMatchObject({ ok: false, fout: 'saldo' });
   });
 

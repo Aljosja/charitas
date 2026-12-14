@@ -1,4 +1,4 @@
-// Rol donateur: vast bedrag, geven door de ontvangcode te scannen, overzicht van de impact en het geefsaldo (FR-030 t/m FR-035).
+// Rol donateur: vast bedrag, geven door de ontvangcode te scannen, overzicht van de impact en het saldo (FR-030 t/m FR-035).
 import { useState } from 'react';
 import { geef, vulAan, zetStandaardbedrag } from '../../data/acties';
 import { bestedingVan, naamVan, saldoDonateur } from '../../data/afleiden';
@@ -32,9 +32,7 @@ export function Donateur({ id, naarStart }: { id: string; naarStart: () => void 
     case 'gegeven':
       inhoud = (
         <div className="ch-stapel">
-          <Melding toon="succes" titel={t.donateur.gaf(scherm.bedrag, scherm.aan)}>
-            {t.donateur.alleenEten(scherm.aan)}
-          </Melding>
+          <Melding toon="succes" titel={t.donateur.gaf(scherm.bedrag, scherm.aan)} />
           <Tegoedkaart label={t.donateur.saldoNu} bedrag={saldoDonateur(data, id)} toelichting={t.donateur.blijft(standaard(data, id))} />
           <Knop variant="hoofd" breed onClick={() => ga({ naam: 'geven' })}>
             {t.app.klaar}
@@ -161,7 +159,7 @@ function GevenScherm({ id, ga }: { id: string; ga: (s: Scherm) => void }) {
         <h1 className="ch-titel">{t.donateur.geven}</h1>
         <div className="ch-rijtje">
           <p className="ch-klein">
-            {t.donateur.geefsaldo} <b className="ch-inkt">{euro(saldo)}</b>
+            {t.donateur.saldo} <b className="ch-inkt">{euro(saldo)}</b>
           </p>
           <Knop variant="stil" onClick={() => ga({ naam: 'saldo' })}>
             {t.donateur.aanvullen}
@@ -217,7 +215,6 @@ function GevenScherm({ id, ga }: { id: string; ga: (s: Scherm) => void }) {
           </label>
         ) : null}
       </fieldset>
-      <p className="ch-tekst">{t.donateur.uitleg}</p>
       {fout ? (
         <Melding toon="fout" titel={foutTekst(fout).titel}>
           {foutTekst(fout).tekst}
@@ -285,13 +282,13 @@ function SaldoScherm({ id }: { id: string }) {
   const [aangevuld, setAangevuld] = useState(false);
   return (
     <div className="ch-stapel">
-      <h1 className="ch-titel">{t.donateur.jeGeefsaldo}</h1>
+      <h1 className="ch-titel">{t.donateur.jeSaldo}</h1>
       {aangevuld ? (
         <Melding toon="succes" titel={t.donateur.toegevoegd(DEMO_AANVULLING)}>
           {t.donateur.demogeld}
         </Melding>
       ) : null}
-      <Tegoedkaart label={t.donateur.jeGeefsaldo} bedrag={saldoDonateur(data, id)} toelichting={t.donateur.saldoUitleg}>
+      <Tegoedkaart label={t.donateur.jeSaldo} bedrag={saldoDonateur(data, id)} toelichting={t.donateur.saldoUitleg}>
         <Knop
           variant="hoofd"
           icoon="plus"

@@ -89,7 +89,7 @@ export function Ontvanger({ id, naarStart }: { id: string; naarStart: () => void
           <Melding toon="succes" titel={t.ontvanger.betaald}>
             {t.ontvanger.betaaldUitleg(scherm.bedrag, naamVan(data, scherm.winkel))}
           </Melding>
-          <Tegoedkaart label={t.ontvanger.tegoedNu} bedrag={beschikbaar} toelichting={vastVan(data, id) > 0 ? t.ontvanger.nogVast(vastVan(data, id)) : t.ontvanger.alleenEten} />
+          <Tegoedkaart label={t.ontvanger.tegoedNu} bedrag={beschikbaar} toelichting={vastVan(data, id) > 0 ? t.ontvanger.nogVast(vastVan(data, id)) : undefined} />
           <Knop variant="hoofd" breed onClick={() => ga({ naam: 'tegoed' })}>
             {t.app.klaar}
           </Knop>
@@ -103,7 +103,7 @@ export function Ontvanger({ id, naarStart }: { id: string; naarStart: () => void
           <p className="ch-tekst">{t.ontvanger.ontvangUitleg}</p>
           <QrCode tekst={codeNaarTekst({ soort: 'ontvang', naar: id, naam })} label={t.ontvanger.ontvangcode} />
           <p className="ch-klein" style={{ textAlign: 'center' }}>
-            {t.ontvanger.gevers} <b className="ch-gebruikersnaam">{naam}</b>
+            {t.ontvanger.donateurs} <b className="ch-gebruikersnaam">{naam}</b>
           </p>
           {scherm.gekregen ? (
             <Melding toon="succes" titel={t.ontvanger.kreeg(scherm.gekregen)}>
@@ -165,7 +165,7 @@ function TegoedScherm({ id, bericht, ga }: { id: string; bericht?: 'geannuleerd'
         </Melding>
       ) : null}
       {open.length === 0 ? (
-        <Tegoedkaart label={t.ontvanger.tegoed} bedrag={beschikbaarVan(data, id)} toelichting={t.ontvanger.alleenEten}>
+        <Tegoedkaart label={t.ontvanger.tegoed} bedrag={beschikbaarVan(data, id)}>
           <Knop variant="hoofd" icoon="winkel" breed onClick={() => ga({ naam: 'aanbod' })}>
             {t.ontvanger.bekijkAanbod}
           </Knop>
@@ -191,7 +191,7 @@ function TegoedScherm({ id, bericht, ga }: { id: string; bericht?: 'geannuleerd'
           </div>
         </>
       )}
-      <h2 className="ch-kop">{t.ontvanger.laatst}</h2>
+      <h2 className="ch-kop">{t.ontvanger.geschiedenisKop}</h2>
       <Geschiedenis regels={regels} leeg={t.ontvanger.nogNiets} />
     </div>
   );

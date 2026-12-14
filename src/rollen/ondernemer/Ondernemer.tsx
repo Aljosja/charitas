@@ -126,7 +126,7 @@ function VandaagScherm({ id, bericht, ga }: { id: string; bericht?: Bericht; ga:
   return (
     <div className="ch-stapel">
       <div className="ch-stapel ch-stapel--4">
-        <h1 className="ch-titel">{t.ondernemer.vandaagOphalen}</h1>
+        <h1 className="ch-titel">{t.ondernemer.reserveringenVandaag}</h1>
         <p className="ch-klein">{tijd ? t.ondernemer.vandaagUitleg(t.tijdvak(tijd.van, tijd.tot)) : t.ondernemer.vandaagUitlegZonderTijd}</p>
       </div>
       {bericht ? (
@@ -305,17 +305,14 @@ function AanbodScherm({ id, bericht, ga }: { id: string; bericht?: Bericht; ga: 
   const open = data.reserveringen.filter((r) => r.ondernemerId === id && r.status === 'open');
   return (
     <div className="ch-stapel">
-      <div className="ch-stapel ch-stapel--4">
-        <h1 className="ch-titel">{t.ondernemer.jeAanbod}</h1>
-        <p className="ch-klein">{t.ondernemer.aanbodUitleg}</p>
-      </div>
+      <h1 className="ch-titel">{t.ondernemer.jeAanbod}</h1>
       {bericht ? (
         <Melding toon={bericht.toon} titel={bericht.titel}>
           {bericht.tekst}
         </Melding>
       ) : null}
       <Knop variant="hoofd" icoon="plus" breed onClick={() => ga({ naam: 'product', aanbod: null })}>
-        {t.ondernemer.zetOnline}
+        {t.ondernemer.voegProductToe}
       </Knop>
       {lijst.length ? (
         <div className="ch-kaart">
@@ -344,7 +341,7 @@ function AanbodScherm({ id, bericht, ga }: { id: string; bericht?: Bericht; ga: 
           })}
         </div>
       ) : (
-        <p className="ch-tekst">{t.ondernemer.niksOnline}</p>
+        <p className="ch-tekst">{t.ondernemer.geenProducten}</p>
       )}
     </div>
   );
@@ -381,7 +378,7 @@ function VergoedingScherm({ id }: { id: string }) {
           <p className="ch-tegel__getal ch-tegel__getal--klein">{m.keer}</p>
         </div>
       </div>
-      <h2 className="ch-kop">{t.ondernemer.laatst}</h2>
+      <h2 className="ch-kop">{t.ondernemer.geschiedenisKop}</h2>
       <Geschiedenis regels={regels} leeg={t.ondernemer.nogNiets} />
       <Knop variant="stil" className="ch-links" onClick={beginstand}>
         {t.app.demoBeginstand}

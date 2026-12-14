@@ -98,7 +98,7 @@ export function ProductFormulier(props: {
       tot: v.tot
     };
     wijzig((d) => bewaarAanbod(d, item));
-    props.klaar({ toon: 'succes', titel: bestaand ? t.ondernemer.bewaard : t.ondernemer.staatOnline, tekst: t.ondernemer.bewaardUitleg(item.naam, item.aantal, item.prijs) });
+    props.klaar({ toon: 'succes', titel: bestaand ? t.ondernemer.opgeslagen : t.ondernemer.toegevoegd, tekst: t.ondernemer.bewaardUitleg(item.naam, item.aantal, item.prijs) });
   };
 
   return (
@@ -121,7 +121,6 @@ export function ProductFormulier(props: {
             </button>
           ))}
         </div>
-        <p className="ch-klein">{veld.nietToegestaan}</p>
       </fieldset>
 
       <label className="ch-stapel ch-stapel--4">
@@ -186,7 +185,7 @@ export function ProductFormulier(props: {
         </Melding>
       ) : null}
       <Knop variant="hoofd" icoon="vinkje" breed onClick={bewaar}>
-        {bestaand ? t.ondernemer.bewaar : t.ondernemer.zetOnlineKnop}
+        {bestaand ? t.ondernemer.slaOp : t.ondernemer.voegToe}
       </Knop>
 
       {bestaand ? (

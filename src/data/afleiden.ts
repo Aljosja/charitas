@@ -25,7 +25,7 @@ export function beschikbaarVan(d: Dataset, ontvangerId: string): number {
   return centen(tegoedVan(d, ontvangerId) - vastVan(d, ontvangerId));
 }
 
-/** Geefsaldo van een donateur: opwaarderingen min donaties. */
+/** Saldo van een donateur: opwaarderingen min donaties. */
 export function saldoDonateur(d: Dataset, donateurId: string): number {
   let s = 0;
   for (const t of d.transacties) {
