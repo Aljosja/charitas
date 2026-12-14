@@ -1,6 +1,6 @@
 # Briefing: Charitas als experiment met een AI-werkwijze
 
-*Stand 14-12-2026. Geschreven door Claude (Claude Code) aan het eind van een lange sessie, voor een andere chat waarin we de werkwijze vertalen naar werk aan bestaande software in een team.*
+*Stand 14-12-2026. Geschreven door Claude (Claude Code) aan het eind van een lange sessie, voor een andere chat waarin we de werkwijze vertalen naar werk aan bestaande software in een team. Het deel "Vervolg: de bouw van R0" kwam later op dezelfde dag erbij; de delen daarvoor beschrijven de stand vóór het bouwen.*
 
 ## Het experiment
 
@@ -14,13 +14,14 @@ Overgebleven eten van winkels gaat naar dak- en thuislozen en mensen in armoede.
 
 | Wat | Link |
 |---|---|
-| SRS (Claude Docs, ISO/IEC/IEEE 29148, versie 0.18, besluiten B-001 t/m B-052) | https://claude.ai/artifact/BifEuqXRskKuSPS2HZ8QjT |
+| SRS (Claude Docs, ISO/IEC/IEEE 29148, nu versie 0.23, besluiten B-001 t/m B-065) | https://claude.ai/artifact/BifEuqXRskKuSPS2HZ8QjT |
+| De app (R0, demo met verzonnen gegevens) | https://aljosja.github.io/charitas/ |
 | Design system (Claude Design) | https://claude.ai/artifact/4E8gRahsLCtR5qaGrfCaUX |
-| Prototype ontvanger (telefoon) | https://claude.ai/artifact/99Q5fegikXNKWw4BrqrCfM |
-| Prototype ondernemer (telefoon) | https://claude.ai/artifact/AUfXGjrAQPdfb6PYD1scrB |
-| Prototype donateur (telefoon) | https://claude.ai/artifact/4YSVkY1G7eTnYDhfaghGMJ |
-| Prototype gemeente (desktop) | https://claude.ai/artifact/LicyukstfLbWYqc2mu6jk9 |
-| Repo | Lokaal: `C:\Development\charitas` (git, nog geen remote). Bevat `CLAUDE.md`, skills in `.claude/skills/`, ADR's in `docs/adr/`. Nog geen app-code. |
+| Prototype ontvanger (telefoon), bevroren | https://claude.ai/artifact/99Q5fegikXNKWw4BrqrCfM |
+| Prototype ondernemer (telefoon), bevroren | https://claude.ai/artifact/AUfXGjrAQPdfb6PYD1scrB |
+| Prototype donateur (telefoon), bevroren | https://claude.ai/artifact/4YSVkY1G7eTnYDhfaghGMJ |
+| Prototype gemeente (desktop), bevroren | https://claude.ai/artifact/LicyukstfLbWYqc2mu6jk9 |
+| Repo | Openbaar op GitHub, gepubliceerd via GitHub Pages. Bevat `CLAUDE.md`, skills in `.claude/skills/`, ADR's in `docs/adr/` en de code van de PWA. |
 
 ## Hoe de sessie verliep
 
@@ -59,3 +60,30 @@ Dit zijn verschillen die bij de vertaling meetellen; het zijn vragen, geen concl
 - **Een bestaand design system.** Prototypes moeten de echte componenten van het product gebruiken, anders ontwerp je iets dat er anders uitziet dan wat gebouwd wordt.
 - **Een team.** Wie reviewt de SRS en de prototypes, waar staan besluiten (SRS, ticket of repo), en hoe deel je `CLAUDE.md` en skills zodat iedereen, mens en AI, dezelfde werkwijze volgt?
 - **Van scenario naar test.** De scenario's in de SRS zijn bedoeld als basis voor front-end tests. Bij bestaande software kunnen ze ook dienen als regressietests.
+
+## Vervolg: de bouw van R0
+
+### Wat er gebeurde
+
+1. **In één keer gebouwd.** Na het aanvaarden van ADR-0002 (stack) en ADR-0003 (hosting en opslag) bouwde Claude de PWA met alle vier rollen, QR-codes tussen apparaten en verzonnen demodata (B-055). De app staat op GitHub Pages, zonder back-end.
+2. **Installeren op de telefoon.** Android meldde "al geïnstalleerd" terwijl dat niet zo was. De oorzaak: twee andere PWA's van Klaas staan op hetzelfde domein. De oplossing: een eigen knop "Installeer als app" en een vaste `id` in het manifest.
+3. **Feedback op de echte app.** Klaas gebruikte de app op zijn telefoon en gaf een lijst opmerkingen. Die gingen bijna allemaal over teksten en plaatsing, niet over de flows:
+   - Zinnen die "naar AI klinken": vage uitleg die niemand nodig heeft ("Tik op een product om het te wijzigen") en belerende zinnen ("Alleen te besteden aan eten", "Alcohol en tabak kun je niet aanbieden").
+   - Woorden die per scherm verschillen: gever en donateur, aanbod en product, "online zetten". Dat werd een tabel "Woorden in de app" per rol in de SRS (B-063).
+   - Knoppen buiten bereik van de duim, en een hoofdactie die als gewone knop stond. Dat werd een actiebalk: de hoofdknop staat onderin vast (B-065).
+4. **Prototype loopt achter.** Na die ronde klopte het prototype niet meer met de app. Klaas vroeg zich af of de werkwijze hier faalde. Het besluit: de prototypes worden bevroren, de app is leidend, en het design system pas je alleen aan als er een ontwerpregel verandert.
+
+### Lessen
+
+- **De app vindt andere dingen dan het prototype.** Het prototype was goed voor de flows: wat zie je, in welke volgorde, wat gebeurt er bij een fout. Hoe het voelt (bereik van de duim, scrollen, installeren, hoe een zin leest op een echt scherm) bleek pas op de telefoon. Snel naar de app gaan was dus niet te vroeg. Het was nodig om deze feedback te krijgen.
+- **Teksten verdienen een eigen review.** De zinnen die "naar AI klonken", stonden al in de prototypes, maar in de ontwerprondes lag de aandacht op de flows. Een woordenlijst per rol en een korte review van de teksten in de SRS-fase hadden dit eerder gevonden. Claude moet uitleg en belerende zinnen standaard weglaten, tenzij iemand erom vraagt.
+- **Na de eerste bouw verliest het prototype snel zijn waarde.** Het bijwerken is dubbel werk. In deze ronde paste Claude het design system twee keer aan en kopieerde het naar vier prototypes, die de nieuwe onderdelen niet eens gebruiken. Bij een eenvoudige UI kost een wijziging in de code evenveel als in het prototype, en in de code zie je meteen het echte resultaat.
+- **Maak het moment expliciet waarop het prototype stopt.** "De app is de waarheid" stond al in `CLAUDE.md`. Maar zonder zichtbare melding op het prototype zelf leek het alsof er iets mis ging. Nu staat er een melding op elk prototype, en de route in `CLAUDE.md` en de skill `prototype-ronde` zijn aangepast. Een nieuw prototype maak je alleen nog voor een echt nieuwe flow waar je varianten van wilt proberen.
+- **Claude kan de app wel zien.** De prototypes in Claude Design kon Claude niet bekijken. De app draait lokaal in de browser van Claude Code. Daar controleert Claude zelf elk gewijzigd scherm op telefoonformaat, naast de tests en de build. De visuele review ligt dus niet meer alleen bij de mens.
+- **Hosting heeft gevolgen voor de gebruiker.** Een gedeeld domein met andere PWA's gaf een verwarrende melding bij installeren. Les: installeer vroeg op een echt toestel.
+
+### Voor de zakelijke context
+
+- In bestaande software is het product zelf, op een testomgeving, vaak het snelste prototype. Een los prototype loont vooral voor een nieuwe flow met echte ontwerpvragen.
+- Spreek per functie af wanneer het prototype stopt: zodra de eerste versie gebouwd is, is de code leidend. Zet dat zichtbaar op het prototype.
+- Leg vaste woorden per rol vast vóór het ontwerpen, bijvoorbeeld in de begrippenlijst, en review teksten als apart onderdeel.

@@ -7,11 +7,12 @@ Charitas brengt overgebleven eten van winkels naar dak- en thuislozen en mensen 
 | Wat | Waar |
 |---|---|
 | Eisen, besluiten (5.4), open vragen (5.3), scenario's (4.1) | SRS in Claude Docs: https://claude.ai/artifact/BifEuqXRskKuSPS2HZ8QjT |
-| Design system (tokens, componenten, `window.Charitas`) | https://claude.ai/artifact/4E8gRahsLCtR5qaGrfCaUX |
-| Prototype ontvanger | https://claude.ai/artifact/99Q5fegikXNKWw4BrqrCfM |
-| Prototype ondernemer | https://claude.ai/artifact/AUfXGjrAQPdfb6PYD1scrB |
-| Prototype donateur | https://claude.ai/artifact/4YSVkY1G7eTnYDhfaghGMJ |
-| Prototype gemeente (desktop) | https://claude.ai/artifact/LicyukstfLbWYqc2mu6jk9 |
+| De app (R0, demo) | https://aljosja.github.io/charitas/ |
+| Design system (ontwerpregels, tokens, componenten) | https://claude.ai/artifact/4E8gRahsLCtR5qaGrfCaUX |
+| Prototype ontvanger (bevroren) | https://claude.ai/artifact/99Q5fegikXNKWw4BrqrCfM |
+| Prototype ondernemer (bevroren) | https://claude.ai/artifact/AUfXGjrAQPdfb6PYD1scrB |
+| Prototype donateur (bevroren) | https://claude.ai/artifact/4YSVkY1G7eTnYDhfaghGMJ |
+| Prototype gemeente, desktop (bevroren) | https://claude.ai/artifact/LicyukstfLbWYqc2mu6jk9 |
 | Technische keuzes | `docs/adr/` in deze repo |
 
 De SRS is de enige bron voor wat de app moet doen en waarom. Kopieer de inhoud niet naar de repo (geen besluitenlog, begrippenlijst of datamodel als los bestand): verwijs ernaar.
@@ -21,8 +22,8 @@ De SRS is de enige bron voor wat de app moet doen en waarom. Kopieer de inhoud n
 1. SRS (klaar, wordt bijgewerkt bij elk besluit)
 2. ADR's: technische keuzes; voor R0 aanvaard: ADR-0002 (stack) en ADR-0003 (hosting en opslag)
 3. Design system in Claude Design (klaar)
-4. Klikbare prototypes in Claude Design (alle rollen staan; rondes met opmerkingen lopen)
-5. Bouwen van R0: een PWA zonder back-end op GitHub Pages, de basis voor de echte app (B-053). Mag beginnen: de ADR's zijn aanvaard
+4. Klikbare prototypes in Claude Design (bevroren op 14-12-2026: de app is leidend)
+5. Bouwen van R0: een PWA zonder back-end op GitHub Pages, de basis voor de echte app (B-053). Bezig; feedback komt van de live app
 6. Back-end, echte betalingen en registratie (R1): later
 
 App-code voor R0 volgt ADR-0002 en ADR-0003. Een back-end bouw je pas na een nieuwe ADR.
@@ -42,9 +43,10 @@ App-code voor R0 volgt ADR-0002 en ADR-0003. Een back-end bouw je pas na een nie
 
 | Soort wijziging | Route |
 |---|---|
-| Nieuwe flow of grote UX-wijziging | Besluit in de SRS, dan het prototype aanpassen (skill `prototype-ronde`), opmerkingen verwerken, daarna pas bouwen |
+| Echt nieuwe flow waar je varianten van wilt proberen | Besluit of open vraag in de SRS, dan een schets in een nieuw prototype (skill `prototype-ronde`), daarna bouwen |
+| Tekst, plaatsing, kleine of middelgrote UX-wijziging | Direct in de app; een besluit in de SRS als het gedrag verandert. Feedback komt van de live app |
 | Gewijzigde eis zonder ontwerpvraag | Besluit in de SRS, dan bouwen met een test vanuit het scenario |
-| Bug, tekst, kleine verbetering | Direct in de code; de SRS alleen bijwerken als het gedrag verandert |
-| Look en feel | Eerst het design system, daarna tokens en componenten in de repo |
+| Bug | Direct in de code |
+| Nieuw onderdeel of nieuwe stijl | In `src/ds/`. Het design system pas je alleen aan als een ontwerpregel verandert (de README en de uitleg van een onderdeel) |
 
-Zodra de PWA bestaat, is die de waarheid voor het gedrag; een prototype werk je alleen nog bij voor een nieuwe ontwerpronde.
+De app is de waarheid voor gedrag en uiterlijk. De prototypes zijn bevroren op 14-12-2026: je werkt ze niet meer bij, ook niet met een nieuwe versie van het design system.
