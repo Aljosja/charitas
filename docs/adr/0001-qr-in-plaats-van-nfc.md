@@ -21,5 +21,5 @@ Betalen en doneren gaat in de PWA met een QR-code (optie 1). NFC komt later, mog
 ## Gevolgen
 
 - Iedereen met een smartphone met camera kan meedoen, ook op een iPhone.
-- De prototypes en de scenario's in SRS 4.1 tonen nog de tik als hoofdroute; die passen we aan in de volgende prototype-ronde.
+- De prototypes en de scenario's in SRS 4.1 zijn omgezet naar de QR-code (SRS 0.19).
 - Nog uit te zoeken: hoe voorkomen we dat iemand een foto van een code opnieuw gebruikt, bijvoorbeeld met een code die kort of maar één keer geldig is? Dat hoort bij een latere ADR over betalen.
