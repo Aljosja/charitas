@@ -19,12 +19,13 @@ De SRS is de enige bron voor wat de app moet doen en waarom. Kopieer de inhoud n
 ## Fases
 
 1. SRS (klaar, wordt bijgewerkt bij elk besluit)
-2. ADR's: technische keuzes, nu aan de beurt
+2. ADR's: technische keuzes; ADR-0002 (stack) en ADR-0003 (hosting en opslag van R0) liggen voor
 3. Design system in Claude Design (klaar)
 4. Klikbare prototypes in Claude Design (alle rollen staan; rondes met opmerkingen lopen)
-5. Bouwen van de PWA: pas als de gebruiker zegt dat de bouwfase begint
+5. Bouwen van R0: een PWA zonder back-end op GitHub Pages, de basis voor de echte app (B-053). Begint zodra ADR-0002 en ADR-0003 aanvaard zijn
+6. Back-end, echte betalingen en registratie (R1): later
 
-Schrijf geen app-code zolang de bouwfase niet is begonnen.
+Schrijf geen app-code zolang ADR-0002 en ADR-0003 niet aanvaard zijn.
 
 ## Werkregels
 
@@ -32,6 +33,7 @@ Schrijf geen app-code zolang de bouwfase niet is begonnen.
 - **Eerst de SRS lezen** (5.4 Besluitenlog en 5.3 Open vragen) voordat je een vraag stelt; een vraag die daar al beantwoord is, stel je niet opnieuw.
 - **Elk besluit in de SRS**: nieuw B-nummer in 5.4, eisen bijwerken, versieregel erbij. Werkwijze: skill `besluit-vastleggen`.
 - **Technische keuze met blijvend effect** (stack, opslag, hosting, beveiliging, koppelingen) wordt een ADR: skill `adr-schrijven`.
+- **Geen echte gegevens in de repo** (B-055): demodata in `demo-data/` is verzonnen, ook namen van winkels, plaatsen en de gemeente. Een echte dataset staat alleen lokaal in `data-lokaal/` (genegeerd door git).
 - **Taal**: de chat en de documenten zijn Nederlands; teksten in de app zijn eenvoudig Nederlands (B1). De naam die anderen van een ontvanger of donateur zien heet "gebruikersnaam".
 - **Ontwerpregels** (kleuren, knopteksten, iconen) staan in de README van het design system; volg die.
 - **Scenario's in SRS 4.1** zijn de basis voor de front-end tests van de PWA. In de ontwerpfase testen we ze niet (B-046).

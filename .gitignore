@@ -1,2 +1,5 @@
 # Persoonlijke Claude Code-instellingen
 .claude/settings.local.json
+
+# Echte gegevens blijven lokaal (B-055)
+data-lokaal/
