@@ -127,8 +127,7 @@ export const nl = {
   ondernemer: {
     tabs: { vandaag: 'Vandaag', aanbod: 'Aanbod', vergoeding: 'Vergoeding' },
     reserveringenVandaag: 'Reserveringen voor vandaag',
-    vandaagUitleg: (tijd: string) => `Tussen ${tijd}. Tik op een reservering om af te rekenen.`,
-    vandaagUitlegZonderTijd: 'Tik op een reservering om af te rekenen.',
+    vandaagUitleg: (tijd: string) => `Ophalen tussen ${tijd}`,
     nogOpTeHalen: 'Nog op te halen',
     nogTeOntvangen: 'Nog te ontvangen',
     allesOpgehaald: 'Alles is opgehaald. Nieuwe producten voeg je toe bij Aanbod.',

@@ -7,7 +7,7 @@ import { vandaag } from '../../data/datum';
 import { useGegevens } from '../../data/gegevens';
 import { betaalcodeVoor, codeNaarTekst, tekstNaarCode } from '../../data/qr';
 import type { Dataset, Reservering } from '../../data/types';
-import { CategorieTegel, Icoon, Knop, Label, Melding } from '../../ds/componenten';
+import { Actiebalk, CategorieTegel, Icoon, Knop, Label, Melding } from '../../ds/componenten';
 import { Scanner } from '../../qr/Scanner';
 import { datumTekst, t } from '../../teksten';
 import { Geschiedenis, MobielKader, ProductLijst, Terug } from '../Kader';
@@ -127,7 +127,7 @@ function VandaagScherm({ id, bericht, ga }: { id: string; bericht?: Bericht; ga:
     <div className="ch-stapel">
       <div className="ch-stapel ch-stapel--4">
         <h1 className="ch-titel">{t.ondernemer.reserveringenVandaag}</h1>
-        <p className="ch-klein">{tijd ? t.ondernemer.vandaagUitleg(t.tijdvak(tijd.van, tijd.tot)) : t.ondernemer.vandaagUitlegZonderTijd}</p>
+        {tijd ? <p className="ch-klein">{t.ondernemer.vandaagUitleg(t.tijdvak(tijd.van, tijd.tot))}</p> : null}
       </div>
       {bericht ? (
         <Melding toon={bericht.toon} titel={bericht.titel}>
@@ -160,9 +160,6 @@ function VandaagScherm({ id, bericht, ga }: { id: string; bericht?: Bericht; ga:
       ) : (
         <p className="ch-tekst">{t.ondernemer.allesOpgehaald}</p>
       )}
-      <Knop variant="tweede" icoon="qr" breed onClick={() => ga({ naam: 'afrekenen', reservering: null })}>
-        {t.ondernemer.scanZonder}
-      </Knop>
       {afgerond.length ? (
         <>
           <h2 className="ch-kop">{t.ondernemer.afgerond}</h2>
@@ -186,6 +183,11 @@ function VandaagScherm({ id, bericht, ga }: { id: string; bericht?: Bericht; ga:
           </div>
         </>
       ) : null}
+      <Actiebalk>
+        <Knop variant="hoofd" icoon="qr" breed onClick={() => ga({ naam: 'afrekenen', reservering: null })}>
+          {t.ondernemer.scanZonder}
+        </Knop>
+      </Actiebalk>
     </div>
   );
 }
@@ -311,9 +313,6 @@ function AanbodScherm({ id, bericht, ga }: { id: string; bericht?: Bericht; ga: 
           {bericht.tekst}
         </Melding>
       ) : null}
-      <Knop variant="hoofd" icoon="plus" breed onClick={() => ga({ naam: 'product', aanbod: null })}>
-        {t.ondernemer.voegProductToe}
-      </Knop>
       {lijst.length ? (
         <div className="ch-kaart">
           {lijst.map((a) => {
@@ -343,6 +342,11 @@ function AanbodScherm({ id, bericht, ga }: { id: string; bericht?: Bericht; ga: 
       ) : (
         <p className="ch-tekst">{t.ondernemer.geenProducten}</p>
       )}
+      <Actiebalk>
+        <Knop variant="hoofd" icoon="plus" breed onClick={() => ga({ naam: 'product', aanbod: null })}>
+          {t.ondernemer.voegProductToe}
+        </Knop>
+      </Actiebalk>
     </div>
   );
 }

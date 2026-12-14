@@ -16,12 +16,24 @@ export function MobielKader<T extends string>(props: {
   children: ReactNode;
 }) {
   const inhoud = useRef<HTMLElement>(null);
+  const kader = useRef<HTMLDivElement>(null);
+  const onder = useRef<HTMLDivElement>(null);
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [props.scherm]);
 
+  // De actiebalk staat net boven de tabbalk: geef hem de echte hoogte van de tabbalk.
+  useEffect(() => {
+    const balk = onder.current;
+    if (!balk || typeof ResizeObserver === 'undefined') return;
+    const meet = () => kader.current?.style.setProperty('--actiebalk-onder', `${balk.offsetHeight}px`);
+    const waarnemer = new ResizeObserver(meet);
+    waarnemer.observe(balk);
+    return () => waarnemer.disconnect();
+  }, []);
+
   return (
-    <div className="app-mobiel">
+    <div ref={kader} className="app-mobiel">
       <main ref={inhoud} className="app-mobiel__inhoud">
         <header className="app-kop">
           <Logo />
@@ -35,7 +47,7 @@ export function MobielKader<T extends string>(props: {
         </header>
         {props.children}
       </main>
-      <div className="app-mobiel__tabbalk">
+      <div ref={onder} className="app-mobiel__tabbalk">
         <Tabbalk items={props.tabs} actief={props.tab} onKies={props.onTab} label={t.app.hoofdmenu} />
       </div>
     </div>

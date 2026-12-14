@@ -67,7 +67,11 @@ button, input, select { font: inherit; }
 /* Indeling van de mobiele rollen */
 .app-mobiel { min-height: 100dvh; display: flex; flex-direction: column; max-width: 480px; margin: 0 auto; background: var(--surface); }
 .app-mobiel__inhoud { flex: 1 1 auto; padding: 16px 16px 24px; display: flex; flex-direction: column; gap: 16px; }
-.app-mobiel__tabbalk { position: sticky; bottom: 0; padding: 8px 12px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--surface) 70%, transparent); }
+/* Met een actiebalk vult het scherm de hoogte, zodat de balk ook op een kort scherm onderaan staat. */
+.app-mobiel { --actiebalk-onder: calc(84px + env(safe-area-inset-bottom)); }
+.app-mobiel__inhoud:has(> .ch-stapel > .ch-actiebalk) { padding-bottom: 0; }
+.app-mobiel__inhoud > .ch-stapel:has(> .ch-actiebalk) { flex: 1 1 auto; }
+.app-mobiel__tabbalk { position: sticky; bottom: 0; padding: 8px 12px calc(12px + env(safe-area-inset-bottom)); background: var(--surface); }
 .app-kop { display: flex; align-items: center; gap: 8px; padding-top: 8px; }
 .app-kop__naam { flex: 1 1 auto; }
 .ch-stapel { display: flex; flex-direction: column; gap: 16px; }

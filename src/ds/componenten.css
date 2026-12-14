@@ -102,3 +102,12 @@
 }
 .ch-tab:hover { color: var(--ink); }
 .ch-tab--aan { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+
+/* Actiebalk: de hoofdknop onderin vast, boven de tabbalk (B-065).
+   --actiebalk-onder is de hoogte van wat eronder vast staat, meestal de tabbalk. */
+.ch-actiebalk {
+  position: sticky; bottom: var(--actiebalk-onder, 0px); z-index: 1;
+  margin-top: auto; padding: var(--space-3) 0 var(--space-2);
+  display: flex; flex-direction: column; gap: var(--space-2);
+  background: var(--surface);
+}

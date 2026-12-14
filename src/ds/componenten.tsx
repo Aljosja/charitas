@@ -147,6 +147,11 @@ export function Tabbalk<T extends string>(props: { items: TabItem<T>[]; actief: 
   );
 }
 
+/** De hoofdknop van een scherm, onderin vast boven de tabbalk (B-065). Zet hem als laatste in het scherm. */
+export function Actiebalk({ children }: { children: ReactNode }) {
+  return <div className="ch-actiebalk">{children}</div>;
+}
+
 /** Het logo: een hand die een brood geeft. */
 export function Logo({ grootte = 36 }: { grootte?: number }) {
   return (

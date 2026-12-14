@@ -16,7 +16,7 @@ import { dagenTussen, vandaag } from '../../data/datum';
 import { useGegevens } from '../../data/gegevens';
 import { betaalcodeVoor, codeNaarTekst } from '../../data/qr';
 import type { Dataset, Reservering } from '../../data/types';
-import { Aanbod, CategorieTegel, Icoon, Knop, Melding, Tegoedkaart } from '../../ds/componenten';
+import { Actiebalk, Aanbod, CategorieTegel, Icoon, Knop, Melding, Tegoedkaart } from '../../ds/componenten';
 import { QrCode } from '../../qr/QrCode';
 import { datumTekst, t } from '../../teksten';
 import { Geschiedenis, MobielKader, ProductLijst, Terug } from '../Kader';
@@ -350,20 +350,26 @@ function WinkelScherm({ id, winkelId, ga }: { id: string; winkelId: string; ga: 
               <Melding toon="fout" titel={t.ontvanger.teWeinig}>
                 {t.ontvanger.teWeinigUitleg(beschikbaar, totaal)}
               </Melding>
-              <Knop variant="hoofd" breed disabled>
-                {t.ontvanger.teWeinig}
-              </Knop>
+              <Actiebalk>
+                <Knop variant="hoofd" breed disabled>
+                  {t.ontvanger.teWeinig}
+                </Knop>
+              </Actiebalk>
             </>
           ) : keuze.length === 0 ? (
-            <Knop variant="hoofd" breed disabled>
-              {t.ontvanger.kiesEerst}
-            </Knop>
+            <Actiebalk>
+              <Knop variant="hoofd" breed disabled>
+                {t.ontvanger.kiesEerst}
+              </Knop>
+            </Actiebalk>
           ) : (
             <>
               <p className="ch-klein">{t.ontvanger.vastUitleg}</p>
-              <Knop variant="hoofd" icoon="vinkje" breed onClick={doeReserveer}>
-                {t.ontvanger.reserveer(totaal)}
-              </Knop>
+              <Actiebalk>
+                <Knop variant="hoofd" icoon="vinkje" breed onClick={doeReserveer}>
+                  {t.ontvanger.reserveer(totaal)}
+                </Knop>
+              </Actiebalk>
             </>
           )}
         </>

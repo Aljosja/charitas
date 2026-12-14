@@ -6,7 +6,7 @@ import { euro, getal, kg, kortEuro, leesGetal, metKomma } from '../../data/forma
 import { useGegevens } from '../../data/gegevens';
 import { codeNaarTekst, tekstNaarCode } from '../../data/qr';
 import type { Dataset } from '../../data/types';
-import { Knop, Melding, Tegoedkaart } from '../../ds/componenten';
+import { Actiebalk, Knop, Melding, Tegoedkaart } from '../../ds/componenten';
 import { Scanner } from '../../qr/Scanner';
 import { datumTekst, t } from '../../teksten';
 import { Geschiedenis, MobielKader, Terug } from '../Kader';
@@ -220,18 +220,20 @@ function GevenScherm({ id, ga }: { id: string; ga: (s: Scherm) => void }) {
           {foutTekst(fout).tekst}
         </Melding>
       ) : null}
-      <Knop
-        variant="hoofd"
-        icoon="qr"
-        breed
-        onClick={() => {
-          if (!controleer()) return;
-          setFout(null);
-          setScannen(true);
-        }}
-      >
-        {t.donateur.scanEnGeef(geldig)}
-      </Knop>
+      <Actiebalk>
+        <Knop
+          variant="hoofd"
+          icoon="qr"
+          breed
+          onClick={() => {
+            if (!controleer()) return;
+            setFout(null);
+            setScannen(true);
+          }}
+        >
+          {t.donateur.scanEnGeef(geldig)}
+        </Knop>
+      </Actiebalk>
     </div>
   );
 }

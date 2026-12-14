@@ -6,7 +6,7 @@ import { leesGetal, metKomma } from '../../data/formaat';
 import { vandaag } from '../../data/datum';
 import { useGegevens } from '../../data/gegevens';
 import { CATEGORIEEN, type AanbodItem, type Categorie } from '../../data/types';
-import { Icoon, Knop, Melding } from '../../ds/componenten';
+import { Actiebalk, Icoon, Knop, Melding } from '../../ds/componenten';
 import { t } from '../../teksten';
 import { Terug } from '../Kader';
 
@@ -184,10 +184,6 @@ export function ProductFormulier(props: {
           {fout.tekst}
         </Melding>
       ) : null}
-      <Knop variant="hoofd" icoon="vinkje" breed onClick={bewaar}>
-        {bestaand ? t.ondernemer.slaOp : t.ondernemer.voegToe}
-      </Knop>
-
       {bestaand ? (
         vraagOffline ? (
           <>
@@ -211,6 +207,11 @@ export function ProductFormulier(props: {
           </Knop>
         )
       ) : null}
+      <Actiebalk>
+        <Knop variant="hoofd" icoon="vinkje" breed onClick={bewaar}>
+          {bestaand ? t.ondernemer.slaOp : t.ondernemer.voegToe}
+        </Knop>
+      </Actiebalk>
     </div>
   );
 }
